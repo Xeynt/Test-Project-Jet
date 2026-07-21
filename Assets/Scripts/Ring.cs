@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Ring : MonoBehaviour
 {
-    public delegate void OnDisableDelegate(Ring ring);
+    public LinkedListNode<Ring> node = null;
+    public delegate void OnDisableDelegate(LinkedListNode<Ring> node);
     public OnDisableDelegate onDisableDelegate;
 
     private void OnBecameInvisible()
@@ -12,6 +14,6 @@ public class Ring : MonoBehaviour
 
     private void OnDisable()
     {
-        onDisableDelegate?.Invoke(this);
+        onDisableDelegate?.Invoke(node);
     }
 }

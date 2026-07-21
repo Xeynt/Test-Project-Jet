@@ -104,15 +104,17 @@ public class GameManager : MonoBehaviour
                 ring.gameObject.SetActive(true);
                 inactiveRings.RemoveFirst();
                 activeRings.AddLast(ring);
+                ring.node = activeRings.Last;
             }
             else
             {
                 ring = Instantiate(ringPrefab).GetComponent<Ring>();
                 activeRings.AddLast(ring);
-                ring.onDisableDelegate = (Ring ring) =>
+                ring.node = activeRings.Last;
+                ring.onDisableDelegate = (LinkedListNode<Ring> node) =>
                 {
-                    activeRings.Remove(ring);
-                    inactiveRings.AddLast(ring);
+                    activeRings.Remove(node);
+                    inactiveRings.AddLast(node.Value);
                 };
             }
             Vector3 ringSpawnPosition = camera.transform.position + camera.transform.forward * (cameraZOffset * 2);
